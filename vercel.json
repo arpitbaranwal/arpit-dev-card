@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/screens/profile-card-monochrome/ProfileCardMonochrome.html"
+    }
+  ]
+}
