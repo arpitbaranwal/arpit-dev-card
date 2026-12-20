@@ -970,7 +970,16 @@
         showToast('Message sent successfully!');
       });
 
-      function setDarkMode(isDark) {
+      function getSavedTheme() {
+        try {
+          var savedTheme = localStorage.getItem('profile-card-theme');
+          return savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function setDarkMode(isDark, persist) {
         var theme = isDark ? 'dark' : 'light';
         if (isDark) {
           html.classList.add('dark');
@@ -987,15 +996,28 @@
         }
         html.setAttribute('data-theme', theme);
         updateFavicon(isDark);
-        try { localStorage.setItem('profile-card-theme', theme); } catch (e) {}
+        if (persist) {
+          try { localStorage.setItem('profile-card-theme', theme); } catch (e) {}
+        }
       }
 
-      setDarkMode(html.classList.contains('dark'));
+      setDarkMode(html.classList.contains('dark'), false);
       syncDocumentTitle();
 
       themeToggle.addEventListener('click', function () {
-        setDarkMode(!html.classList.contains('dark'));
+        setDarkMode(!html.classList.contains('dark'), true);
       });
+
+      var colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      function syncSystemTheme(event) {
+        if (getSavedTheme()) return;
+        setDarkMode(event.matches, false);
+      }
+      if (typeof colorSchemeQuery.addEventListener === 'function') {
+        colorSchemeQuery.addEventListener('change', syncSystemTheme);
+      } else if (typeof colorSchemeQuery.addListener === 'function') {
+        colorSchemeQuery.addListener(syncSystemTheme);
+      }
 
       var tabs = Array.prototype.slice.call(document.querySelectorAll('.skill-tab'));
       var panels = Array.prototype.slice.call(document.querySelectorAll('.skill-panel'));
