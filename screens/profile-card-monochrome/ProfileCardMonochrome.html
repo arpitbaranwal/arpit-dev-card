@@ -137,56 +137,16 @@
     .utility-row { gap: 8px; }
     .utility-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .status-pill {
-      position: relative;
       min-width: 0;
       cursor: default;
     }
-    .status-pill:focus-visible { outline: 2px solid rgba(20, 20, 19, 0.3); outline-offset: 3px; }
-    .dark .status-pill:focus-visible { outline-color: rgba(255, 255, 255, 0.35); }
     .status-dot { animation: status-breathe 2.5s ease-in-out infinite; }
     @keyframes status-breathe {
       0%, 100% { opacity: 0.78; transform: scale(0.94); }
       50% { opacity: 1; transform: scale(1.12); }
     }
-    .status-tooltip {
-      position: absolute;
-      z-index: 30;
-      top: calc(100% + 8px);
-      bottom: auto;
-      left: 0;
-      width: max-content;
-      max-width: min(220px, calc(100vw - 80px));
-      padding: 6px 9px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 6px;
-      background: #141413;
-      color: #F2F1ED;
-      box-shadow: 0 6px 16px rgba(20, 20, 19, 0.2);
-      font-size: 11px;
-      font-weight: 400;
-      line-height: 1.35;
-      white-space: nowrap;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-3px);
-      transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
-      pointer-events: none;
-    }
-    .dark .status-tooltip {
-      border-color: rgba(255, 255, 255, 0.1);
-      background: #242422;
-      color: #D4D4D0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-    }
-    .status-pill:hover .status-tooltip,
-    .status-pill:focus-visible .status-tooltip {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
     @media (prefers-reduced-motion: reduce) {
       .status-dot { animation: none; }
-      .status-tooltip { transition: none; }
     }
     #theme-toggle { flex-shrink: 0; }
     #theme-toggle {
@@ -439,10 +399,9 @@
         <!-- 1. Top Utility Row -->
         <header class="utility-row flex items-center justify-between gap-gutter-md">
           <!-- Neutral Off-White Status Pill with 1px Border & Muted Green Dot -->
-          <div class="status-pill inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline text-light-on-surface dark:bg-dark-surface dark:border-dark-outline dark:text-dark-on-surface" tabindex="0" aria-describedby="availability-tooltip">
+          <div class="status-pill inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline text-light-on-surface dark:bg-dark-surface dark:border-dark-outline dark:text-dark-on-surface">
             <span class="status-dot w-2 h-2 rounded-full bg-status-green shrink-0" aria-hidden="true"></span>
             <span class="availability-label font-label text-label-md font-medium" data-design-text-token="label-md">Open to SWE &amp; AI/ML Roles</span>
-            <span id="availability-tooltip" class="status-tooltip" role="tooltip">Class of '27 · Remote / Relocation</span>
           </div>
 
           <!-- Minimalist Tactile Light/Dark Mode Toggle Switch -->
